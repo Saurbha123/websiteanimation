@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="C10 Gen Alpha by Club 10 Gymkhana in Chowk, Panvel — Sports, recreation, learning and social experiences for children and teens born 2010–2026.">
+  <title>C10 Gen Alpha | Club 10 Gymkhana</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --purple: #713cff;
+      --pink: #ff5eaa;
+      --yellow: #ffd83d;
+      --blue: #42c9f5;
+      --green: #83df72;
+      --orange: #ff8545;
+      --dark: #20203b;
+      --white: #fff;
+      --light: #faf8ff;
+      --font: "Nunito", sans-serif;
+      --heading: "Fredoka", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--dark);
+      background: var(--light);
+      overflow-x: hidden;
+    }
+
+    body.loading {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .section {
+      padding: clamp(68px, 7vw, 120px) 0;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #eee7ff;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--heading);
+      font-size: clamp(34px, 4.6vw, 72px);
+      line-height: 1.06;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+    }
+
+    .section-title span {
+      color: var(--purple);
+    }
+
+    .section-subtitle {
+      font-family: var(--heading);
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      max-width: 740px;
+      margin: 16px auto 0;
+      color: #6c6882;
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.8;
+    }
+
+    /* =========================
+   PAGE LOADER
+========================= */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--purple);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      font-family: var(--heading);
+      color: white;
+      font-size: clamp(42px, 8vw, 76px);
+      font-weight: 700;
+      animation: loaderBounce .8s ease-in-out infinite alternate;
+    }
+
+    .loader-logo span {
+      color: var(--yellow);
+    }
+
+    .loader-text {
+      color: white;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .loader-track {
+      width: 190px;
+      height: 7px;
+      background: rgba(255, 255, 255, .25);
+      border-radius: 30px;
+      margin-top: 28px;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0;
+      height: 100%;
+      background: var(--yellow);
+      border-radius: inherit;
+      transition: width .15s linear;
+    }
+
+    .loader-percent {
+      color: white;
+      font-size: 12px;
+      margin-top: 10px;
+      font-weight: 800;
+    }
+
+    @keyframes loaderBounce {
+      to {
+        transform: translateY(-12px) rotate(-3deg);
+      }
+    }
+
+    /* =========================
+   NAVIGATION (BOOTSTRAP)
+========================= */
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 248, 255, .95);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(113, 60, 255, .08);
+    }
+
+    .navbar-brand.logo {
+      font-family: var(--heading);
+      font-size: clamp(24px, 2vw, 31px);
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.1;
+    }
+
+    .navbar-brand.logo span {
+      color: var(--pink);
+    }
+
+    .navbar-brand.logo small {
+      display: block;
+      font-family: var(--font);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #77748c;
+      margin-top: -1px;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 13px;
+      font-weight: 900;
+      color: #45425d;
+      padding: 8px 13px !important;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+      color: var(--pink);
+    }
+
+    .nav-cta {
+      background: var(--purple);
+      color: white !important;
+      border-radius: 30px;
+      padding: 12px 22px;
+      font-size: 13px;
+      font-weight: 900;
+      transition: .3s;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--pink);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px #ff5eaa44;
+    }
+
+    .navbar-toggler {
+      border: 0;
+      background: var(--purple);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 3px #713cff40;
+    }
+
+    /* =========================
+   HERO WITH BACKGROUND IMAGE & AUTO SLIDER
+========================= */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(600px, 78vh, 860px);
+      padding: clamp(64px, 6vw, 110px) 0 clamp(76px, 7vw, 120px);
+      background-image:
+        /* linear-gradient(135deg,
+          rgba(250, 248, 255, 0.90) 0%,
+          rgba(255, 240, 248, 0.85) 50%,
+          rgba(235, 248, 255, 0.88) 100%), */
+        url('./Heroslide-1.jpg');
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #eee7ff;
+      color: var(--purple);
+      padding: 10px 17px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 25px #713cff12;
+    }
+
+    .hero-label span {
+      display: inline-block;
+      animation: starSpin 5s linear infinite;
+    }
+
+    .hero-slide-copy {
+      display: none;
+      animation: heroEnter .7s ease both;
+    }
+
+    .hero-slide-copy.active {
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--heading);
+      font-size: clamp(38px, 5.4vw, 84px);
+      line-height: 1.03;
+      letter-spacing: -1.8px;
+      margin: 22px 0;
+    }
+
+    .hero h1 .purple {
+      color: var(--purple);
+    }
+
+    .hero h1 .pink {
+      color: var(--pink);
+    }
+
+    .hero h1 .orange {
+      color: var(--orange);
+    }
+
+    .hero-description {
+      max-width: 580px;
+      color: #5c5873;
+      font-size: clamp(15px, 1.25vw, 18px);
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .btn-custom {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 35px;
+      padding: 15px 26px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: .3s;
+    }
+
+    .btn-primary-custom {
+      background: var(--purple);
+      color: white;
+      box-shadow: 0 9px 25px #713cff35;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--pink);
+      color: white;
+      transform: translateY(-5px) rotate(-1deg);
+    }
+
+    .btn-light-custom {
+      background: white;
+      color: var(--purple);
+      border: 1px solid #e8e0ff;
+    }
+
+    .btn-light-custom:hover {
+      transform: translateY(-4px);
+      background: var(--yellow);
+      color: var(--dark);
+    }
+
+    /* Hero Visual & 2-Image Auto Slider */
+    .hero-visual {
+      min-height: clamp(320px, 42vw, 520px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-circle {
+      position: absolute;
+      width: clamp(250px, 29vw, 450px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd83d, #ff9d56);
+      animation: circleFloat 5s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .hero-circle::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 3px dashed rgba(255, 255, 255, .85);
+      border-radius: 50%;
+      animation: rotate 25s linear infinite;
+    }
+
+    .hero-slider {
+      position: relative;
+      width: clamp(205px, 23.5vw, 365px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 2;
+      border: 6px solid #ffffff;
+      box-shadow: 0 20px 40px rgba(32, 32, 59, 0.18);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .floating-item {
+      position: absolute;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: clamp(48px, 4.6vw, 72px);
+      height: clamp(48px, 4.6vw, 72px);
+      border-radius: 20px;
+      font-size: clamp(22px, 2.2vw, 36px);
+      box-shadow: 0 12px 25px #00000018;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .float-one {
+      background: var(--pink);
+      top: 10%;
+      left: 5%;
+      transform: rotate(-12deg);
+    }
+
+    .float-two {
+      background: var(--blue);
+      top: 15%;
+      right: 2%;
+      animation-delay: .8s;
+    }
+
+    .float-three {
+      background: var(--green);
+      bottom: 10%;
+      left: 4%;
+      animation-delay: 1.3s;
+    }
+
+    .float-four {
+      background: var(--purple);
+      bottom: 8%;
+      right: 5%;
+      animation-delay: .5s;
+    }
+
+    .hero-decoration {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-decoration.one {
+      width: 25px;
+      height: 25px;
+      background: var(--pink);
+      top: 15%;
+      left: 48%;
+    }
+
+    .hero-decoration.two {
+      width: 18px;
+      height: 18px;
+      background: var(--blue);
+      bottom: 10%;
+      left: 40%;
+    }
+
+    /* =========================
+   ANIMATED TICKER
+========================= */
+
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      background: var(--yellow);
+      padding: 17px 0;
+      transform: rotate(-1deg) scale(1.02);
+      position: relative;
+      z-index: 5;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 24s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: var(--heading);
+      font-size: clamp(20px, 2vw, 27px);
+      font-weight: 700;
+      color: var(--dark);
+      padding-right: 30px;
+    }
+
+    .ticker-item span {
+      color: var(--pink);
+      padding: 0 15px;
+    }
+
+    @keyframes tickerMove {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* =========================
+   CREATIVE ABOUT C10 GEN ALPHA
+========================= */
+
+    .about-section {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 94, 170, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 80%, rgba(66, 201, 245, 0.18), transparent 34%),
+        #f0eaff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-banner {
+      background: white;
+      border-radius: 30px;
+      padding: clamp(28px, 4vw, 52px);
+      border: 2px solid #e6ddff;
+      box-shadow: 0 18px 45px rgba(113, 60, 255, 0.10);
+      position: relative;
+    }
+
+    .about-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .badge-sport {
+      background: #e8fbf3;
+      color: #198754;
+    }
+
+    .badge-social {
+      background: #ffeaf5;
+      color: var(--pink);
+    }
+
+    .badge-belong {
+      background: #fff4cc;
+      color: #b57c00;
+    }
+
+    .about-pillar-card {
+      background: #faf8ff;
+      border: 1px solid #ece4ff;
+      border-radius: 24px;
+      padding: clamp(22px, 2.5vw, 32px);
+      height: 100%;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+
+    .about-pillar-card:hover {
+      transform: translateY(-8px) rotate(-0.8deg);
+      box-shadow: 0 16px 34px rgba(113, 60, 255, 0.12);
+      border-color: var(--purple);
+    }
+
+    .about-icon-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .about-pillar-card p {
+      font-size: clamp(14.5px, 1.1vw, 16px);
+      line-height: 1.8;
+      color: #3f3b56;
+      margin-bottom: 0;
+    }
+
+    .about-highlight-strip {
+      margin-top: 28px;
+      background: linear-gradient(120deg, var(--purple), #984dff);
+      color: white;
+      border-radius: 24px;
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: 0 14px 32px rgba(113, 60, 255, 0.25);
+    }
+
+    /* =========================
+   AMENITIES
+========================= */
+
+    .activities {
+      background: white;
+    }
+
+    .filter-btn {
+      border: 1px solid #e9e4f4;
+      background: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      color: #77748c;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--purple);
+      color: white;
+      border-color: var(--purple);
+      transform: translateY(-3px);
+    }
+
+    .activity-card {
+      height: 100%;
+      border-radius: 25px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #eeeaf5;
+      box-shadow: 0 10px 35px #28204c09;
+      transition: transform .4s, box-shadow .4s;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-10px) rotate(-1deg);
+      box-shadow: 0 20px 40px #28204c16;
+    }
+
+    .activity-item.hide {
+      display: none !important;
+    }
+
+    .activity-art {
+      height: clamp(155px, 15vw, 195px);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity-art::before,
+    .activity-art::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border: 2px solid rgba(255, 255, 255, .45);
+      border-radius: 50%;
+    }
+
+    .activity-art::before {
+      transform: translate(-70px, 45px);
+    }
+
+    .activity-art::after {
+      transform: translate(80px, -50px);
+    }
+
+    .activity-emoji {
+      font-size: clamp(68px, 6vw, 92px);
+      position: relative;
+      z-index: 2;
+      transition: transform .4s;
+      filter: drop-shadow(0 12px 8px #00000018);
+    }
+
+    .activity-card:hover .activity-emoji {
+      transform: scale(1.18) rotate(8deg);
+    }
+
+    .art-game {
+      background: linear-gradient(135deg, #b8a1ff, #7547ed);
+    }
+
+    .art-art {
+      background: linear-gradient(135deg, #ffb2d6, #ff5eaa);
+    }
+
+    .art-music {
+      background: linear-gradient(135deg, #9be9ff, #40bce8);
+    }
+
+    .art-sport {
+      background: linear-gradient(135deg, #b6f2a2, #5acb6a);
+    }
+
+    .art-tech {
+      background: linear-gradient(135deg, #ffe88c, #ffac43);
+    }
+
+    .art-dance {
+      background: linear-gradient(135deg, #ffc1a6, #ff704b);
+    }
+
+    .activity-content {
+      padding: clamp(18px, 2vw, 24px);
+    }
+
+    .activity-content h3 {
+      font-family: var(--heading);
+      font-size: clamp(20px, 1.6vw, 24px);
+      margin: 0;
+    }
+
+    .activity-age {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--purple);
+      background: #eee8ff;
+      padding: 6px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .activity-content p {
+      color: #6c6882;
+      font-size: clamp(13.5px, 1.05vw, 15px);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    .activity-link {
+      display: inline-flex;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--purple);
+    }
+
+    .activity-link:hover {
+      color: var(--pink);
+    }
+
+    /* =========================
+   CRITERIA & MEMBERSHIP OFFER
+========================= */
+
+    .membership-section {
+      background: #fff4e6;
+    }
+
+    .offer-card {
+      height: 100%;
+      padding: clamp(26px, 3vw, 38px) clamp(22px, 2.5vw, 32px);
+      border-radius: 25px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      transition: .4s;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .offer-pink {
+      background: var(--pink);
+    }
+
+    .offer-purple {
+      background: var(--purple);
+    }
+
+    .offer-blue {
+      background: #27acd7;
+    }
+
+    .offer-card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 150px;
+      opacity: .15;
+      right: -10px;
+      bottom: -45px;
+      transform: rotate(20deg);
+    }
+
+    .offer-card .offer-highlight {
+      font-family: var(--heading);
+      font-size: clamp(28px, 2.6vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .offer-card h3 {
+      font-family: var(--heading);
+      font-size: clamp(20px, 1.7vw, 25px);
+      margin: 12px 0 12px;
+    }
+
+    .offer-card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+      font-size: clamp(14px, 1.1vw, 15.5px);
+      line-height: 1.85;
+    }
+
+    /* =========================
+   STATUS SYMBOL & FAQ
+========================= */
+
+    .status-section {
+      background: white;
+    }
+
+    .status-box {
+      background: #faf8ff;
+      border: 2px solid #ebe3ff;
+      border-radius: 28px;
+      padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
+    }
+
+    .faq-section {
+      background: #f0eaff;
+    }
+
+    .accordion-item {
+      border: 1px solid #e3d9ff;
+      border-radius: 18px !important;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: white;
+    }
+
+    .accordion-button {
+      font-family: var(--heading);
+      font-size: clamp(17px, 1.4vw, 21px);
+      color: var(--dark);
+      background: white;
+      padding: 18px 22px;
+      box-shadow: none !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--purple);
+      background: #fbf9ff;
+    }
+
+    .accordion-body {
+      color: #5c5873;
+      font-size: clamp(14.5px, 1.1vw, 16px);
+      line-height: 1.75;
+      padding: 0 22px 20px;
+    }
+
+    /* =========================
+   JOIN / ENQUIRY (THEMED + ANIMATED)
+========================= */
+
+    .join {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 216, 61, 0.22), transparent 30%),
+        radial-gradient(circle at 88% 85%, rgba(255, 94, 170, 0.28), transparent 34%),
+        var(--purple);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .join::before,
+    .join::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border: 2px dashed rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      animation: rotate 25s linear infinite;
+      pointer-events: none;
+    }
+
+    .join::before {
+      left: -120px;
+      top: -100px;
+    }
+
+    .join::after {
+      right: -120px;
+      bottom: -150px;
+    }
+
+    .join .section-title span {
+      color: var(--yellow);
+    }
+
+    .join .section-description {
+      color: #e2d8ff;
+    }
+
+    .join-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .join-form-wrapper {
+      position: relative;
+      max-width: 820px;
+      margin: 45px auto 0;
+    }
+
+    .form-sticker {
+      position: absolute;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      animation: formStickerFloat 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .form-sticker.one {
+      background: var(--yellow);
+      top: -22px;
+      left: -18px;
+      transform: rotate(-12deg);
+    }
+
+    .form-sticker.two {
+      background: var(--pink);
+      top: -20px;
+      right: -18px;
+      animation-delay: .7s;
+    }
+
+    .form-sticker.three {
+      background: var(--blue);
+      bottom: -20px;
+      left: -16px;
+      animation-delay: 1.3s;
+    }
+
+    .form-sticker.four {
+      background: var(--green);
+      bottom: -22px;
+      right: -16px;
+      animation-delay: .4s;
+    }
+
+    .join-form {
+      position: relative;
+      z-index: 2;
+      background: white;
+      border-radius: 30px;
+      border: 2px solid #efe9ff;
+      color: var(--dark);
+      box-shadow: 0 24px 60px rgba(24, 9, 68, 0.32);
+      overflow: hidden;
+    }
+
+    .join-form-banner {
+      background: linear-gradient(120deg, #fff0f7, #f1ebff, #e7f9ff);
+      padding: 18px clamp(20px, 3.5vw, 38px);
+      border-bottom: 1px solid #ece4ff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .join-form-banner-title {
+      font-family: var(--heading);
+      font-size: clamp(18px, 1.5vw, 22px);
+      color: var(--purple);
+      margin: 0;
+    }
+
+    .join-form-pill {
+      background: var(--yellow);
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      animation: pulseBadge 2.4s ease-in-out infinite;
+    }
+
+    .join-form-body {
+      padding: clamp(22px, 3.5vw, 40px);
+    }
+
+    .animated-field {
+      transition: transform .25s ease;
+    }
+
+    .animated-field:hover {
+      transform: translateY(-2px);
+    }
+
+    .join-form .form-label {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: #3a3654;
+      margin-bottom: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .join-form .form-control,
+    .join-form .form-select {
+      border: 2px solid #e6e1f0;
+      border-radius: 15px;
+      padding: 13px 16px;
+      background: #fcfbff;
+      color: var(--dark);
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease, background-color .25s ease;
+    }
+
+    .join-form .form-control:hover,
+    .join-form .form-select:hover {
+      border-color: #c8b8ff;
+      background: #ffffff;
+    }
+
+    .join-form .form-control:focus,
+    .join-form .form-select:focus {
+      border-color: var(--purple);
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(113, 60, 255, 0.16), 0 8px 18px rgba(113, 60, 255, 0.10);
+    }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink), #ff79bd);
+      color: white;
+      border: 0;
+      border-radius: 35px;
+      padding: 16px 24px;
+      font-family: var(--heading);
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 12px 28px rgba(255, 94, 170, 0.35);
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    }
+
+    .form-submit:hover {
+      background: linear-gradient(135deg, var(--purple), #8c5eff);
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 16px 32px rgba(113, 60, 255, 0.4);
+    }
+
+    .form-submit:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #e9fbf1;
+      border: 2px solid #83df72;
+      color: #1b7a3d;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      animation: successPop .45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    /* =========================
+   FOOTER
+========================= */
+
+    .footer {
+      background: #20183b;
+      color: white;
+      padding: clamp(50px, 5vw, 80px) 0 28px;
+    }
+
+    .footer-logo {
+      font-family: var(--heading);
+      font-size: clamp(26px, 2.2vw, 32px);
+      font-weight: 700;
+    }
+
+    .footer-logo span {
+      color: var(--pink);
+    }
+
+    .footer-about {
+      color: #c0b8d8;
+      font-size: 13.5px;
+      line-height: 1.8;
+      max-width: 320px;
+      margin-top: 15px;
+    }
+
+    .footer-column h4 {
+      font-family: var(--heading);
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #c0b8d8;
+      font-size: 13px;
+      margin-bottom: 12px;
+      transition: color .3s;
+    }
+
+    .footer-column a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ffffff20;
+      padding-top: 22px;
+      margin-top: 35px;
+      color: #b4abc9;
+      font-size: 12px;
+    }
+
+    /* =========================
+   ANIMATIONS & ALL-SCREEN RESPONSIVENESS
+========================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-18px) rotate(7deg);
+      }
+    }
+
+    @keyframes formStickerFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-6deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(6deg);
+      }
+    }
+
+    @keyframes pulseBadge {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes successPop {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes circleFloat {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(0);
+      }
+
+      50% {
+        transform: scale(1.04) rotate(5deg);
+      }
+    }
+
+    @keyframes starSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Mobile & Tablet (< 992px) */
+    @media (max-width: 991.98px) {
+      .hero {
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-visual {
+        margin-top: 16px;
+      }
+    }
+
+    /* Small Mobile (< 576px) */
+    @media (max-width: 575.98px) {
+
+      .floating-item,
+      .form-sticker {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        border-radius: 14px;
+      }
+
+      .form-sticker.one,
+      .form-sticker.three {
+        left: 6px;
+      }
+
+      .form-sticker.two,
+      .form-sticker.four {
+        right: 6px;
+      }
+
+      .btn-custom {
+        width: 100%;
+      }
+    }
+
+    /* XXL Desktop (>= 1400px) */
+    @media (min-width: 1400px) {
+
+      .container,
+      .container-xxl {
+        max-width: 1360px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="loading">
+
+  <!-- PAGE LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">C10<span>*</span></div>
+    <div class="loader-text">Club 10 Gymkhana</div>
+    <div class="loader-track">
+      <div class="loader-progress" id="loaderProgress"></div>
+    </div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar navbar-expand-lg py-2">
+      <div class="container container-xxl">
+        <a href="#home" class="navbar-brand logo">
+          C10 Gen Alpha<span>*</span>
+          <small>CLUB 10 GYMKHANA</small>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          ☰
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 text-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+            <li class="nav-item"><a class="nav-link" href="#membership">Membership</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item"><a class="nav-link" href="#join">Enquire</a></li>
+          </ul>
+          <div class="text-center text-lg-end">
+            <a href="#join" class="nav-cta">Enquire now ✦</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SECTION 01 – HERO BANNER (2-SLIDE SYNCED EVERY 3 SECONDS) -->
+    <section class="hero d-flex align-items-center" id="home">
+      <div class="hero-decoration one"></div>
+      <div class="hero-decoration two"></div>
+
+      <div class="container container-xxl position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-4 g-xl-5">
+          <div class="col-lg-7">
+            <div class="hero-label">
+              <span>✦</span> Section 01 — Club 10 Gymkhana
+            </div>
+
+            <!-- Slide 1 Headline & CTA -->
+            <div class="hero-slide-copy active" data-hero-copy="0">
+              <h1>
+                <span class="purple">India’s next generation</span><br>
+                has already <span class="pink">chosen.</span>
+              </h1>
+              <p class="hero-description">
+                C10 Gen Alpha by Club 10 Gymkhana — where sports, recreation, learning and social experiences come
+                together for children and teens.
+              </p>
+              <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                <a href="#join" class="btn-custom btn-primary-custom">
+                  Enquire now <span>↗</span>
+                </a>
+                <a href="#amenities" class="btn-custom btn-light-custom">
+                  Explore amenities ✨
+                </a>
+              </div>
+            </div>
+
+            <!-- Slide 2 Headline & CTA -->
+            <div class="hero-slide-copy" data-hero-copy="1">
+              <h1>
+                <span class="purple">Sport, friends</span> and new passions at <span class="pink">Club 10</span> <span
+                  class="orange">Gymkhana.</span>
+              </h1>
+              <p class="hero-description">
+                A club where the next generation can build interests, discover talents, make connections and feel a
+                sense of belonging.
+              </p>
+              <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                <a href="#amenities" class="btn-custom btn-primary-custom">
+                  Explore amenities <span>↗</span>
+                </a>
+                <a href="#join" class="btn-custom btn-light-custom">
+                  Enquire now ✨
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="hero-circle"></div>
+
+              <!-- 2-Image Automatic Slider (Changes every 3 seconds) -->
+              <div class="hero-slider">
+                <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80"
+                  alt="India’s next generation has already chosen" class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80"
+                  alt="Sport, friends and new passions at Club 10 Gymkhana" class="hero-slide">
+              </div>
+
+              <div class="floating-item float-one">🏏</div>
+              <div class="floating-item float-two">🎮</div>
+              <div class="floating-item float-three">🏊</div>
+              <div class="floating-item float-four">⭐</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <div class="ticker-item">
+          C10 GEN ALPHA <span>✦</span> CLUB 10 GYMKHANA <span>✦</span>
+          BORN 2010–2026 <span>✦</span> PLAY BIG &amp; BELONG <span>✦</span>
+        </div>
+        <div class="ticker-item">
+          C10 GEN ALPHA <span>✦</span> CLUB 10 GYMKHANA <span>✦</span>
+          BORN 2010–2026 <span>✦</span> PLAY BIG &amp; BELONG <span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATIVE ABOUT C10 GEN ALPHA -->
+    <section class="section about-section" id="about">
+      <div class="container container-xxl">
+        <div class="about-banner reveal">
+          <div class="text-center">
+            <span class="section-tag">✦ About C10 Gen Alpha</span>
+            <h2 class="section-title mt-3">
+              The Next No. 10 <span>Starts Here</span>
+            </h2>
+          </div>
+
+          <div class="row g-4 mt-4">
+            <div class="col-md-6 col-xl-4">
+              <div class="about-pillar-card">
+                <span class="about-badge-pill badge-sport">✦ New Membership Initiative</span>
+                <div class="about-icon-circle" style="background: #ffe8f3;">🏆</div>
+                <p>
+                  C10 Gen Alpha is a new membership initiative by Club 10 Gymkhana, created to introduce the next
+                  generation to a world of sports, recreation, learning and social experiences.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <div class="about-pillar-card">
+                <span class="about-badge-pill badge-social">✦ Active &amp; Meaningful</span>
+                <div class="about-icon-circle" style="background: #e3f7ff;">⚡</div>
+                <p>
+                  It brings young members closer to an active lifestyle, new interests and meaningful experiences, all
+                  within the Club 10 Gymkhana environment.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-xl-4">
+              <div class="about-pillar-card">
+                <span class="about-badge-pill badge-belong">✦ A True Sense of Belonging</span>
+                <div class="about-icon-circle" style="background: #fff2c6;">🌟</div>
+                <p>
+                  The idea is to make C10 more than just a place to visit — it’s a club where the next generation can
+                  build interests, discover talents, make connections and feel a sense of belonging.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="about-highlight-strip d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+            <div>
+              <div class="fw-bold" style="font-family: var(--heading); font-size: clamp(20px, 2vw, 26px);">
+                More than just a place to visit — their very own club at Club 10 Gymkhana.
+              </div>
+              <div style="color: #efe9ff; font-size: 14px; margin-top: 4px;">
+                Sports, recreation, learning and social experiences designed for the next generation.
+              </div>
+            </div>
+            <a href="#amenities" class="btn-custom btn-light-custom flex-shrink-0">
+              See all amenities ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AMENITIES (COMPLETE LIST) -->
+    <section class="section activities" id="amenities">
+      <div class="container container-xxl">
+        <div class="text-center mb-4 reveal">
+          <span class="section-tag">✦ 3. Amenities</span>
+          <h2 class="section-title mt-3">
+            Built for <span>every passion</span>
+          </h2>
+          <p class="section-description">
+            Play the big game, enjoy their social scene, and make room to create at Club 10 Gymkhana.
+          </p>
+        </div>
+
+        <div class="d-flex justify-content-center flex-wrap gap-2 my-4 reveal">
+          <button class="filter-btn active" data-filter="all">All amenities</button>
+          <button class="filter-btn" data-filter="play">Play the big game</button>
+          <button class="filter-btn" data-filter="social">Their social scene</button>
+          <button class="filter-btn" data-filter="create">Room to create</button>
+        </div>
+
+        <!-- Play the big game (7 items) -->
+        <div class="activity-group mt-4 reveal" data-group="play">
+          <h3 class="section-subtitle"><span style="color: var(--purple);">Play the big game</span></h3>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-4">
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-sport">
+                  <div class="activity-emoji"><img src="./game.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>IPL Size Cricket Ground</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>Room for every big dream.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-music">
+                  <div class="activity-emoji"><img src="./pool.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Olympic Size Swimming Pool</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>One more lap, every time.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-tech">
+                  <div class="activity-emoji"><img src="./pickleboll.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Pickleball Court</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>Quick to learn, hard to stop.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-game">
+                  <div class="activity-emoji"><img src="./paddel.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Padel Court</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>Teamwork off every wall.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-art">
+                  <div class="activity-emoji"><img src="./Badminton.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Badminton Court</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>Fast feet and sharp eyes.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-dance">
+                  <div class="activity-emoji"><img src="./Archer.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Archery</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>A lesson in stillness and aim.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="play">
+              <article class="activity-card">
+                <div class="activity-art art-sport">
+                  <div class="activity-emoji"><img src="./boll.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Football</h3>
+                    <span class="activity-age">BIG GAME</span>
+                  </div>
+                  <p>Where friends become a team.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Their social scene (6 items) -->
+        <div class="activity-group mt-5 reveal" data-group="social">
+          <h3 class="section-subtitle"><span style="color: var(--pink);">Their social scene</span></h3>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-4 g-4">
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-sport">
+                  <div class="activity-emoji">🍵</div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Matcha Rave Cafe</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>Music, matcha and moments with friends.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-art">
+                  <div class="activity-emoji"><img src="./solon.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Salon</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>A little pampering before the big day.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-game">
+                  <div class="activity-emoji"><img src="./gamingzone.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Gaming zone</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>New levels, friendly rivals.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-tech">
+                  <div class="activity-emoji"><img src="./Bowling.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Bowling Zone</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>Strikes worth cheering for.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-dance">
+                  <div class="activity-emoji"><img src="./Party.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Non Alcohol Night Club</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>Lights, music and a dance floor of their own.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="social">
+              <article class="activity-card">
+                <div class="activity-art art-music">
+                  <div class="activity-emoji"><img src="./Poolnew.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Aqua Pool Party Zone (no adults allowed)</h3>
+                    <span class="activity-age">SOCIAL SCENE</span>
+                  </div>
+                  <p>Birthdays and weekends by the water.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room to create (2 items) -->
+        <div class="activity-group mt-5 reveal" data-group="create">
+          <h3 class="section-subtitle"><span style="color: var(--orange);">Room to create</span></h3>
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col activity-item" data-category="create">
+              <article class="activity-card">
+                <div class="activity-art art-tech">
+                  <div class="activity-emoji"><img src="./other.png" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Activity Spaces</h3>
+                    <span class="activity-age">CREATE</span>
+                  </div>
+                  <p>For makers, performers and curious minds.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="col activity-item" data-category="create">
+              <article class="activity-card">
+                <div class="activity-art art-art">
+                  <div class="activity-emoji"><img src="./Art.jpeg" alt="" srcset=""></div>
+                </div>
+                <div class="activity-content">
+                  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                    <h3>Art Gallery</h3>
+                    <span class="activity-age">CREATE</span>
+                  </div>
+                  <p>Where their work gets a wall of its own.</p>
+                  <a href="#join" class="activity-link">Enquire now ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CRITERIA AND MEMBERSHIP OFFER -->
+    <section class="section membership-section" id="membership">
+      <div class="container container-xxl">
+        <div class="text-center reveal">
+          <span class="section-tag">✦ 4. Criteria and membership offer</span>
+          <h2 class="section-title mt-3">
+            A membership that <span>grows with them</span>
+          </h2>
+          <p class="section-description">
+            A life membership that begins in the toddler, kid or teen years and continues into youth and adulthood.
+          </p>
+        </div>
+
+        <div class="row g-4 mt-4">
+          <div class="col-md-4 reveal">
+            <div class="offer-card offer-pink">
+              <div class="offer-highlight">Who can join</div>
+              <h3>Born 2010 to 2026</h3>
+              <ul>
+                <li>• Children and teens born from 2010 to 2026.</li>
+                <li>• Begins in the toddler, kid or teen years and continues into youth and adulthood.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4 reveal">
+            <div class="offer-card offer-purple">
+              <div class="offer-highlight">₹3 lakh</div>
+              <h3>Membership fee: ₹3 lakh per person</h3>
+              <ul>
+                <li>• ₹1.5 lakh now</li>
+                <li>• ₹1.5 lakh on opening day</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-4 reveal">
+            <div class="offer-card offer-blue">
+              <div class="offer-highlight">Offer valid</div>
+              <h3>31 December 2026</h3>
+              <ul>
+                <li>• Offer valid until 31 December 2026.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STATUS SYMBOL -->
+    <section class="section status-section" id="status">
+      <div class="container container-xxl">
+        <div class="status-box text-center reveal">
+          <span class="section-tag">✦ 5. Status symbol</span>
+          <h2 class="section-title mt-3">
+            Some children have a hobby. <span>Yours can have a club.</span>
+          </h2>
+          <p class="section-description">
+            A C10 Gen Alpha membership is something a child is proud to mention.<br>
+            Their home ground. Their Saturday plans. Their name on the card.
+          </p>
+          <p class="mt-3 fw-bold" style="font-size: clamp(16px, 1.4vw, 20px); color: var(--purple);">
+            Make your child a member of the C10 Gen Alpha Club.
+          </p>
+          <div class="mt-4">
+            <a href="#join" class="btn-custom btn-primary-custom">
+              Reserve their place <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section class="section faq-section" id="faq">
+      <div class="container container-xxl">
+        <div class="text-center reveal">
+          <span class="section-tag">✦ Frequently Asked Questions</span>
+          <h2 class="section-title mt-3">
+            C10 Gen Alpha Club: <span>Frequently Asked Questions</span>
+          </h2>
+        </div>
+
+        <div class="accordion mt-4 mx-auto reveal" id="c10FaqAccordion" style="max-width: 920px;">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading1">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1"
+                aria-expanded="true" aria-controls="faqCollapse1">
+                1. What is the C10 Gen Alpha Club?
+              </button>
+            </h3>
+            <div id="faqCollapse1" class="accordion-collapse collapse show" aria-labelledby="faqHeading1"
+              data-bs-parent="#c10FaqAccordion">
+              <div class="accordion-body">
+                C10 Gen Alpha is a kids club membership at Club 10 Gymkhana in Chowk, Panvel. It brings children sports,
+                creative activities and social experiences in one place.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                2. Which age group can join the kids club membership?
+              </button>
+            </h3>
+            <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2"
+              data-bs-parent="#c10FaqAccordion">
+              <div class="accordion-body">
+                Children aged 10 to 17 years can join C10 Gen Alpha.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                3. What sports activities are available for kids at Club 10 Gymkhana?
+              </button>
+            </h3>
+            <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3"
+              data-bs-parent="#c10FaqAccordion">
+              <div class="accordion-body">
+                Young members can enjoy cricket, swimming, football, badminton, pickleball, padel and archery.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                4. Does Club 10 offer swimming and cricket coaching for children in Panvel?
+              </button>
+            </h3>
+            <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4"
+              data-bs-parent="#c10FaqAccordion">
+              <div class="accordion-body">
+                The club features a swimming pool and an IPL
+                size cricket ground.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeading5">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+                5. What indoor activities can children enjoy?
+              </button>
+            </h3>
+            <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5"
+              data-bs-parent="#c10FaqAccordion">
+              <div class="accordion-body">
+                Children can explore the gaming parlour, bowling zone, art gallery and dedicated activity spaces.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN / RESERVE FORM (THEMED + ANIMATED) -->
+    <section class="section join" id="join">
+      <div class="container container-xxl join-content">
+        <div class="text-center reveal">
+          <span class="section-tag" style="background:#ffffff20;color:white">
+            ✦ Reserve their place
+          </span>
+          <h2 class="section-title mt-3">
+            Make your child a member of <span>C10 Gen Alpha</span>
+          </h2>
+          <p class="section-description">
+            Membership fee: ₹3 lakh per person (₹1.5 lakh now + ₹1.5 lakh on opening day). Offer valid until 31 December
+            2026.
+          </p>
+        </div>
+
+        <div class="join-form-wrapper reveal">
+          <div class="form-sticker one">🏏</div>
+          <div class="form-sticker two">✨</div>
+          <div class="form-sticker three">🎮</div>
+          <div class="form-sticker four">🌟</div>
+
+          <form class="join-form" id="joinForm">
+            <div class="join-form-banner">
+              <h3 class="join-form-banner-title">✦ C10 Gen Alpha Membership Enquiry</h3>
+              <span class="join-form-pill">₹3 LAKH LIFE MEMBERSHIP • VALID TILL 31 DEC 2026</span>
+            </div>
+
+            <div class="join-form-body">
+              <div class="row g-3 g-md-4">
+                <div class="col-md-6 animated-field">
+                  <label for="parentName" class="form-label">Parent / Guardian Name *</label>
+                  <input type="text" class="form-control" id="parentName" name="parentName"
+                    placeholder="Enter your name" required>
+                </div>
+
+                <div class="col-md-6 animated-field">
+                  <label for="childBirthYear" class="form-label">Birth Year (2010–2026) *</label>
+                  <select class="form-select" id="childBirthYear" name="childBirthYear" required>
+                    <option value="">Select birth year (2010–2026)</option>
+                    <option value="2010">2010</option>
+                    <option value="2011">2011</option>
+                    <option value="2012">2012</option>
+                    <option value="2013">2013</option>
+                    <option value="2014">2014</option>
+                    <option value="2015">2015</option>
+                    <option value="2016">2016</option>
+                    <option value="2017">2017</option>
+                    <option value="2018">2018</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6 animated-field">
+                  <label for="email" class="form-label">Email Address *</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="Enter email address"
+                    required>
+                </div>
+
+                <div class="col-md-6 animated-field">
+                  <label for="phone" class="form-label">Phone Number *</label>
+                  <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter phone number"
+                    required>
+                </div>
+
+                <div class="col-12 animated-field">
+                  <label for="interest" class="form-label">Interested Amenity</label>
+                  <select class="form-select" id="interest" name="interest">
+                    <option value="">Select an amenity</option>
+                    <option>IPL Size Cricket Ground</option>
+                    <option>Olympic Size Swimming Pool</option>
+                    <option>Pickleball Court</option>
+                    <option>Padel Court</option>
+                    <option>Badminton Court</option>
+                    <option>Archery</option>
+                    <option>Football</option>
+                    <option>Matcha Rave Cafe</option>
+                    <option>Salon</option>
+                    <option>Gaming zone</option>
+                    <option>Bowling Zone</option>
+                    <option>Non Alcohol Night Club</option>
+                    <option>Aqua Pool Party Zone (no adults allowed)</option>
+                    <option>Activity Spaces</option>
+                    <option>Art Gallery</option>
+                  </select>
+                </div>
+
+                <div class="col-12 animated-field">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea class="form-control" id="message" name="message" rows="3"
+                    placeholder="Tell us what you are looking for..."></textarea>
+                </div>
+
+                <div class="col-12 mt-3">
+                  <button type="submit" class="form-submit">
+                    Reserve their place ✨
+                  </button>
+                  <p class="form-message" id="formMessage">
+                    Thank you! Your enquiry has been prepared. Connect a backend to receive enquiries.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container container-xxl">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-logo">C10 Gen Alpha<span>*</span></div>
+          <p class="footer-about">
+            A membership initiative by Club 10 Gymkhana in Chowk, Panvel — sports, recreation, learning and social
+            experiences for ages born 2010–2026.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6 footer-column">
+          <h4>Explore</h4>
+          <a href="#home">Home</a>
+          <a href="#about">About C10 Gen Alpha</a>
+          <a href="#amenities">Amenities</a>
+          <a href="#membership">Membership Offer</a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 footer-column">
+          <h4>Amenities</h4>
+          <a href="#amenities">Play the big game</a>
+          <a href="#amenities">Their social scene</a>
+          <a href="#amenities">Room to create</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-6 footer-column">
+          <h4>Connect</h4>
+          <a href="#status">Status Symbol</a>
+          <a href="#join">Enquire Now</a>
+          <a href="#home">Back to Home ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2">
+        <span>© 2026 Club 10 Gymkhana — C10 Gen Alpha. All rights reserved.</span>
+        <span>Offer valid until 31 December 2026 ✦</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* =========================
+       LOADER
+    ========================= */
+    const loader = document.getElementById("loader");
+    const progress = document.getElementById("loaderProgress");
+    const percent = document.getElementById("loaderPercent");
+
+    let loadingValue = 0;
+
+    const loadingInterval = setInterval(() => {
+      loadingValue += Math.floor(Math.random() * 12) + 4;
+
+      if (loadingValue >= 100) {
+        loadingValue = 100;
+        clearInterval(loadingInterval);
+
+        setTimeout(() => {
+          loader.classList.add("hide");
+          document.body.classList.remove("loading");
+        }, 350);
+      }
+
+      progress.style.width = loadingValue + "%";
+      percent.textContent = loadingValue + "%";
+    }, 100);
+
+    window.addEventListener("load", () => {
+      loadingValue = 100;
+      progress.style.width = "100%";
+      percent.textContent = "100%";
+
+      setTimeout(() => {
+        loader.classList.add("hide");
+        document.body.classList.remove("loading");
+      }, 400);
+    });
+
+    /* =========================
+       HERO 2-IMAGE & TEXT AUTO SLIDER (3 SECONDS)
+    ========================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      const slides = document.querySelectorAll(".hero-slide");
+      const slideCopies = document.querySelectorAll(".hero-slide-copy");
+      let currentSlide = 0;
+
+      if (slides.length > 1) {
+        setInterval(() => {
+          slides[currentSlide].classList.remove("active");
+          if (slideCopies[currentSlide]) {
+            slideCopies[currentSlide].classList.remove("active");
+          }
+
+          currentSlide = (currentSlide + 1) % slides.length;
+
+          slides[currentSlide].classList.add("active");
+          if (slideCopies[currentSlide]) {
+            slideCopies[currentSlide].classList.add("active");
+          }
+        }, 3000); // 3000ms = 3 seconds
+      }
+
+      /* Close Bootstrap mobile navbar automatically on link click */
+      const navCollapse = document.getElementById("mainNavbar");
+      const navLinks = navCollapse.querySelectorAll(".nav-link, .nav-cta");
+      navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          if (navCollapse.classList.contains("show")) {
+            bootstrap.Collapse.getInstance(navCollapse)?.hide();
+          }
+        });
+      });
+    });
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.12});
+
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    /* =========================
+       AMENITIES FILTER
+    ========================= */
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const activityItems = document.querySelectorAll(".activity-item");
+    const activityGroups = document.querySelectorAll(".activity-group");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        activityItems.forEach(item => {
+          const category = item.dataset.category;
+          const show = filter === "all" || category === filter;
+          item.classList.toggle("hide", !show);
+        });
+
+        activityGroups.forEach(group => {
+          const groupName = group.dataset.group;
+          const showGroup = filter === "all" || groupName === filter;
+          group.style.display = showGroup ? "block" : "none";
+        });
+      });
+    });
+
+    /* =========================
+       ENQUIRY FORM DEMO
+    ========================= */
+    const joinForm = document.getElementById("joinForm");
+    const formMessage = document.getElementById("formMessage");
+
+    joinForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!joinForm.checkValidity()) {
+        joinForm.reportValidity();
+        return;
+      }
+
+      formMessage.style.display = "block";
+      formMessage.textContent =
+        "Thank you! Your enquiry has been prepared. Connect a backend to receive enquiries.";
+
+      joinForm.reset();
+    });
+  </script>
+
+</body>
+
+</html>
